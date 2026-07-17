@@ -1,0 +1,49 @@
+# Binaries
+bin/
+dist/
+build/
+
+# Go
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+coverage.out
+
+# Vendor
+vendor/
+
+# IDE
+.vscode/settings.json
+.idea/
+
+# macOS
+.DS_Store
+
+# Linux
+*~
+
+# Logs
+*.log
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Docker
+docker-data/
+
+# Kubernetes
+*.kubeconfig
+
+# Generated Protobuf
+*.pb.go
+*.pb.gw.go
+
+# Misc
+tmp/
+.cache/

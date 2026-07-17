@@ -1,0 +1,11 @@
+{
+    "recommendations": [
+        "golang.Go",
+        "ms-azuretools.vscode-docker",
+        "redhat.vscode-yaml",
+        "eamodio.gitlens",
+        "GitHub.copilot",
+        "GitHub.vscode-github-actions",
+        "ms-kubernetes-tools.vscode-kubernetes-tools"
+    ]
+}

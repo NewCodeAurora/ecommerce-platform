@@ -1,9 +1,24 @@
-# Enterprise E-Commerce Platform
+# E-Commerce Platform
 
-A production-grade backend platform built with Go, gRPC, REST, PostgreSQL, Redis, Kafka, RabbitMQ, Docker, Kubernetes, GitHub Actions, and cloud deployment examples.
+A production-grade e-commerce platform built with Go using a microservices architecture.
 
-> This repository is built as a learning project that follows professional software engineering practices from planning through production deployment.
+## Goals
 
-## Status
+- Production-ready architecture
+- Clean code
+- High test coverage
+- Cloud native
+- Kubernetes ready
+- Event driven
+- Interview quality
+- Portfolio quality
 
-🚧 Under Development
+## Tech Stack
+
+- Go
+- PostgreSQL
+- Docker
+- Kubernetes
+- Kafka
+- Redis
+- gRPC

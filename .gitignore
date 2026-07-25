@@ -1,49 +1,78 @@
-# Binaries
+# -----------------------------
+# Build Artifacts
+# -----------------------------
 bin/
-dist/
 build/
+dist/
 
-# Go
+# Go Binaries
 *.exe
 *.exe~
 *.dll
 *.so
 *.dylib
 *.test
+
+# -----------------------------
+# Go Coverage
+# -----------------------------
 *.out
 coverage.out
 
-# Vendor
+# -----------------------------
+# Dependencies
+# -----------------------------
 vendor/
 
-# IDE
-.vscode/settings.json
+# -----------------------------
+# IDE / Editor
+# -----------------------------
+.vscode/
+!.vscode/extensions.json
 .idea/
 
-# macOS
+# -----------------------------
+# Operating System Files
+# -----------------------------
 .DS_Store
-
-# Linux
+Thumbs.db
 *~
 
-# Logs
-*.log
-
-# Environment
+# -----------------------------
+# Environment Files
+# -----------------------------
 .env
 .env.*
 !.env.example
 
+# -----------------------------
+# Logs
+# -----------------------------
+*.log
+
+# -----------------------------
 # Docker
+# -----------------------------
 docker-data/
 
+# -----------------------------
 # Kubernetes
+# -----------------------------
 *.kubeconfig
 
-# Generated Protobuf
+# -----------------------------
+# Generated Protobuf Files
+# -----------------------------
 *.pb.go
 *.pb.gw.go
 
-# Misc
+# -----------------------------
+# Go Workspace
+# -----------------------------
+go.work.sum
+
+# -----------------------------
+# Temporary Files
+# -----------------------------
 tmp/
 .cache/

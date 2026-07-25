@@ -2,17 +2,30 @@ package main
 
 import (
 	"log"
-	"net/http"
 
-	"github.com/NewCodeAurora/ecommerce-platform/user-service/internal/router"
+	"github.com/NewCodeAurora/ecommerce-platform/user-service/internal/app"
+	"github.com/NewCodeAurora/ecommerce-platform/user-service/internal/config"
 )
 
 func main() {
-	r := router.New()
 
-	log.Println("starting user-service on :8080")
+	cfg, err := config.Load()
 
-	if err := http.ListenAndServe(":8080", r); err != nil {
+	if err != nil {
 		log.Fatal(err)
+	}
+
+	application := app.New(cfg)
+
+	application.Logger.Info(
+		"starting user service",
+		"address",
+		cfg.Server.Address(),
+	)
+
+	if err := application.Server.ListenAndServe(); err != nil {
+
+		log.Fatal(err)
+
 	}
 }

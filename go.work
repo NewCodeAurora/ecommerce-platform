@@ -1,3 +1,6 @@
 go 1.25.1
 
-use ./shared
+use (
+	./shared
+	./user-service
+)

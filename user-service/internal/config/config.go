@@ -2,13 +2,15 @@ package config
 
 import (
 	"fmt"
+	"net/url"
 	"os"
 	"strconv"
 )
 
 type Config struct {
-	Server ServerConfig
-	App    AppConfig
+	Server   ServerConfig
+	Database DatabaseConfig
+	App      AppConfig
 }
 
 type ServerConfig struct {
@@ -25,11 +27,48 @@ type AppConfig struct {
 	LogLevel    string
 }
 
+type DatabaseConfig struct {
+	Host     string
+	Port     int
+	User     string
+	Password string
+	Name     string
+	SSLMode  string
+}
+
+func (d DatabaseConfig) DSN() string {
+	connectionURL := &url.URL{
+		Scheme: "postgres",
+		Host:   fmt.Sprintf("%s:%d", d.Host, d.Port),
+		Path:   d.Name,
+	}
+
+	if d.Password == "" {
+		connectionURL.User = url.User(d.User)
+	} else {
+		connectionURL.User = url.UserPassword(d.User, d.Password)
+	}
+
+	query := connectionURL.Query()
+	query.Set("sslmode", d.SSLMode)
+	connectionURL.RawQuery = query.Encode()
+
+	return connectionURL.String()
+}
+
 func Load() (*Config, error) {
 	cfg := &Config{
 		Server: ServerConfig{
 			Host: getEnv("SERVER_HOST", "0.0.0.0"),
 			Port: getEnvAsInt("SERVER_PORT", 8080),
+		},
+		Database: DatabaseConfig{
+			Host:     getEnv("DB_HOST", "localhost"),
+			Port:     getEnvAsInt("DB_PORT", 5432),
+			User:     getEnv("DB_USER", "postgres"),
+			Password: os.Getenv("DB_PASSWORD"),
+			Name:     getEnv("DB_NAME", "user_service"),
+			SSLMode:  getEnv("DB_SSLMODE", "disable"),
 		},
 		App: AppConfig{
 			Environment: getEnv("APP_ENV", "development"),
@@ -51,6 +90,26 @@ func (c *Config) Validate() error {
 
 	if c.Server.Host == "" {
 		return fmt.Errorf("SERVER_HOST cannot be empty")
+	}
+
+	if c.Database.Host == "" {
+		return fmt.Errorf("DB_HOST cannot be empty")
+	}
+
+	if c.Database.Port < 1 || c.Database.Port > 65535 {
+		return fmt.Errorf("invalid DB_PORT: %d", c.Database.Port)
+	}
+
+	if c.Database.User == "" {
+		return fmt.Errorf("DB_USER cannot be empty")
+	}
+
+	if c.Database.Name == "" {
+		return fmt.Errorf("DB_NAME cannot be empty")
+	}
+
+	if c.Database.SSLMode == "" {
+		return fmt.Errorf("DB_SSLMODE cannot be empty")
 	}
 
 	return nil

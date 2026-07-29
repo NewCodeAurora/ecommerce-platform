@@ -19,7 +19,13 @@ func main() {
 		log.Fatal(err)
 	}
 
-	application := app.New(cfg)
+	startupCtx, cancelStartup := context.WithTimeout(context.Background(), 10*time.Second)
+	defer cancelStartup()
+
+	application, err := app.New(startupCtx, cfg)
+	if err != nil {
+		log.Fatal(err)
+	}
 
 	go func() {
 		if err := application.Run(); err != nil {
